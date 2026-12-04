@@ -4,6 +4,11 @@
 
 ## 在线使用
 
+### 2026-12-04 · 友链新增 crab-pain（二次改名 one-crab-note → crab-pain）
+- 站长要求改名后重新挂友链；本站友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，位置在投资理财之前（按建仓时间，crab-pain 2026-12-04 最晚）。
+- 旧域名 one-crab-note 已 404，本站从无该链接，无需回潮处理。
+
+
 打开 
 
 **https://dujeongil-galaxy.github.io/putian-hospital-list/**
