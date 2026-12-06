@@ -49,3 +49,9 @@ https://74.82.196.10:8000/register?aff=v17mHNYv
 ## 变更记录
 
 - 2026-12-04：首页友情链接「哈韩的一个理由」指向的仓库由 `a-reason-for-korea` 改名 `why-i-like-korea`，旧 Pages 路径 404，链接同步改新域名。仅改 `index.html` 一处 href。
+
+---
+
+## 友链
+
+- [隧道 · 九十秒](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)：隧道大巴起火逃生决策模拟。就医与逃生一样，事前多看一眼，事到临头少慌一分。
