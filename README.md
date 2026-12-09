@@ -52,3 +52,26 @@ https://74.82.196.10:8000/register?aff=v17mHNYv
 ## 变更记录
 
 - 2026-12-04：首页友情链接「哈韩的一个理由」指向的仓库由 `a-reason-for-korea` 改名 `why-i-like-korea`，旧 Pages 路径 404，链接同步改新域名。仅改 `index.html` 一处 href。
+
+<!-- FLN:START -->
+## 友链
+
+同一账号下的其他项目，内容各自独立，按兴趣自取：
+
+- [12321 投诉骚扰电话指南](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [隧道火灾逃生模拟](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [隧道火灾逃生指南](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Q 宠游戏收藏](https://qpetlover.cn/QPetGamesWeb/)
+- [投资理财五个公式](https://github.com/dujeongil-galaxy/investment-formulas)
+- [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [关于疼痛的观察笔记](https://dujeongil-galaxy.github.io/crab-pain/)
+- [哈韩的一个理由](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [双休购 · 查公司双休评级](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [成都地铁 16 年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+- [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [站点首页](https://dujeongil-galaxy.github.io/)
+- [婚恋数据溯源核查](https://dujeongil-galaxy.github.io/dating-data-factcheck/)
+
+<!-- FLN:END -->
