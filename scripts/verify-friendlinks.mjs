@@ -3,7 +3,8 @@
  *   1. 每个有 <body> 的 HTML 页面必须有统一卡片区（#friend-links + fl-grid）；
  *   2. 卡片数 >= 2，全部带 target="_blank" rel="noopener"；
  *   3. 全站禁止 qpet / QPetGamesWeb / qpetlover.cn（含 HTML、README、i18n）；
- *   4. 不允许残留旧的纯文字链 .fln-net 或未打包的 FLN 区块。
+ *   4. 不允许残留旧的纯文字链 .fln-net 或未打包的 FLN 区块；
+ *   5. 每个页面必须有源码按钮（a[data-src-btn="1"]），href 精确指向本仓库 GitHub（站长 2026-12-10）。
  * 用法：node scripts/verify-friendlinks.mjs
  */
 import fs from 'node:fs';
@@ -24,12 +25,16 @@ function walk(dir, out = []) {
 
 function check(root) {
   const issues = [];
+  const repoName = path.basename(root.replace(/[\\/]+$/, ''));
+  const repoHref = 'https://github.com/dujeongil-galaxy/' + repoName;
   const all = walk(root).filter(f => !/_friendlink_data|inject_friendlinks|verify-friendlinks/.test(f));
   const htmls = all.filter(f => f.endsWith('.html') || f.endsWith('.htm'));
   const pages = htmls.filter(f => /<\/body>/i.test(fs.readFileSync(f, 'utf8'))
     && !/google[0-9a-f]+\.html$/i.test(f) && path.basename(f) !== '404.html');
 
-  if (!pages.length) return ['没有可校验的 HTML 页面'];
+  // 纯文档仓库（如 investment-formulas 只有 README）没有 HTML 页面，跳过卡片检查，
+  // 但仍然执行下面的 qpet 活链接禁用检查。
+  const noHtml = pages.length === 0;
   for (const f of pages) {
     const rel = path.relative(root, f).replace(/\\/g, '/');
     const s = fs.readFileSync(f, 'utf8');
@@ -44,6 +49,12 @@ function check(root) {
       if (!/target="_blank"/.test(a[0]) || !/rel="noopener"/.test(a[0])) issues.push(rel + ': 卡片缺安全外链属性');
     }
     if (/class="fln-net"|<!-- FLN:START -->/.test(s)) issues.push(rel + ': 残留旧纯文字链');
+    // 源码按钮：必须存在且精确指向本仓库 GitHub（防回潮/防链错仓库）
+    const sb = /<a\b[^>]*data-src-btn="1"[^>]*href="([^"]+)"[^>]*>/.exec(s)
+      || /<a\b[^>]*href="([^"]+)"[^>]*data-src-btn="1"[^>]*>/.exec(s);
+    if (!sb) issues.push(rel + ': 缺源码按钮 data-src-btn="1"');
+    else if (sb[1].replace(/\.git$/, '').replace(/\/$/, '') !== repoHref)
+      issues.push(rel + ': 源码按钮链接错误 ' + sb[1] + ' ≠ ' + repoHref);
   }
 
   // 全站 qpet 禁用：只查「活链接」（href/URL/仓库名做链接目标），不查注释与历史留档。
@@ -75,7 +86,14 @@ console.log(issues.length ? 'FRIENDLINKS FAIL ' + issues.length : 'FRIENDLINKS O
 const tmp = fs.mkdtempSync(path.join(CACHE, 'flink-inject-'));
 try {
   const src = walk(process.cwd()).find(f => /\.html$/.test(f) && /<section id="friend-links">/.test(fs.readFileSync(f, 'utf8')));
-  if (!src) { console.log('  ❌ 故障注入找不到样本页面'); process.exit(1); }
+  if (!src) {
+    // 纯文档仓库没有 HTML：只验证 qpet 禁用检查本身有效（造一个带 qpet 活链接的 README）
+    const probe = path.join(tmp, 'README.md');
+    fs.writeFileSync(probe, '[qpet](https://qpetlover.cn/QPetGamesWeb/)');
+    const detected = check(tmp).some(i => /被禁友链/.test(i));
+    console.log(detected ? '  ✅ 无HTML仓库：qpet 活链接注入被判红' : '  ❌ 无HTML仓库：qpet 注入未被发现');
+    process.exit(issues.length || !detected ? 1 : 0);
+  }
   const rel = path.relative(process.cwd(), src);
   const dst = path.join(tmp, rel);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -83,7 +101,13 @@ try {
   // 复制脚本到 tmp 之外不需要；直接对 tmp 跑 check
   const injected = check(tmp);
   console.log(injected.length ? '  ✅ 注入 fl-grid 被判红' : '  ❌ 注入未被发现');
-  process.exit(issues.length || !injected.length ? 1 : 0);
+  // 故障注入 2：删掉源码按钮，校验必须判红
+  fs.writeFileSync(dst, fs.readFileSync(src, 'utf8')
+    .replace(/<a\b[^>]*data-src-btn="1"[^>]*>[\s\S]*?<\/a>/, ''));
+  const injected2 = check(tmp);
+  const srcCaught = injected2.some(i => /缺源码按钮/.test(i));
+  console.log(srcCaught ? '  ✅ 删除源码按钮被判红' : '  ❌ 删除源码按钮未被发现');
+  process.exit(issues.length || !injected.length || !srcCaught ? 1 : 0);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
