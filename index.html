@@ -117,43 +117,71 @@ render();
 <a href="https://github.com/dujeongil-galaxy/putian-hospital-list" target="_blank" class="star-btn">★ Star on GitHub</a>
 <!-- FLN-CARDS:START -->
 <style id="friend-links-cards">
-#friend-links{max-width:920px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links{max-width:1000px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
 #friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
 #friend-links .src-btn{display:inline-block;margin:0 0 14px;padding:7px 15px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;text-decoration:none;transition:.18s}
 #friend-links .src-btn:hover{background:#d1fae5;transform:translateY(-1px)}
+/* 2026-12-15 站长指令：友链按主题分组。左侧 sticky 分类导航，右侧分组卡片；
+   保持单一 fl-grid 容器（校验断言依赖），分类标题用 grid-column:1/-1 跨整行分隔。 */
+#friend-links .fl-layout{display:grid;grid-template-columns:186px 1fr;gap:22px;align-items:start}
+#friend-links .fl-nav{position:sticky;top:14px;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+#friend-links .fl-nav b{font-size:11px;letter-spacing:.12em;color:#94a3b8;margin:2px 4px 6px;font-weight:600}
+#friend-links .fl-nav a{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;color:#475569;font-size:12px;font-weight:600;text-decoration:none;line-height:1.4;white-space:nowrap;transition:.15s}
+#friend-links .fl-nav a:hover{background:#f1f5f9;color:#0f766e}
+#friend-links .fl-nav a em{font-style:normal;font-size:11px;color:#94a3b8;background:#f8fafc;border-radius:999px;padding:1px 7px}
 #friend-links .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+#friend-links .fl-cat{grid-column:1/-1;margin:16px 0 2px;padding:8px 12px;background:#f8fafc;border-left:3px solid #0f766e;border-radius:0 8px 8px 0;font-size:13px;font-weight:700;color:#0f766e;scroll-margin-top:14px}
+#friend-links .fl-cat:first-of-type{margin-top:0}
+#friend-links .fl-cat em{font-style:normal;color:#94a3b8;font-size:11px;font-weight:600;margin-left:6px}
+#friend-links .fl-cat:target{background:#ecfdf5;border-left-color:#059669}
 #friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
 #friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
 #friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}
 #friend-links .fl-card span{display:block;font-size:11.5px;color:#64748b;line-height:1.6}
+@media(max-width:760px){#friend-links .fl-layout{grid-template-columns:1fr}#friend-links .fl-nav{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}#friend-links .fl-nav b{width:100%;margin:0 0 2px}#friend-links .fl-nav a{padding:6px 10px}}
 @media(max-width:640px){#friend-links .fl-grid{grid-template-columns:1fr}}
 </style>
 <section id="friend-links">
   <h3 class="fl-head">友情链接</h3>
   <a class="src-btn" href="https://github.com/dujeongil-galaxy/putian-hospital-list" target="_blank" rel="noopener" data-src-btn="1">查看源码 ↗</a>
+  <div class="fl-layout">
+  <nav class="fl-nav">
+    <b>按主题分类</b>
+    <a href="#fl-cat-tools">教程 · 工具 · 理财 <em>5</em></a>
+    <a href="#fl-cat-safety">安全 · 维权 · 应急 <em>5</em></a>
+    <a href="#fl-cat-society">社会事件 · 公共议题 <em>5</em></a>
+    <a href="#fl-cat-data">数据 · 观察 · 随笔 <em>6</em></a>
+  </nav>
   <div class="fl-grid">
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/computer-network-beginner-guide/" target="_blank" rel="noopener"><b>计算机网络入门教程</b><span>—— 从 localhost:3000 讲透 IP、端口、DNS、TCP/HTTP 与 HTTPS</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/12321-complaint-guide/" target="_blank" rel="noopener"><b>12321 投诉骚扰电话指南</b><span>—— 骚扰电话举报全流程与填表要点</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener"><b>双休购 ShuangxiuGo</b><span>—— 各行业双休公司名录与品牌评级</span></a>
+  <h4 class="fl-cat" id="fl-cat-tools">教程 · 工具 · 理财 <em>5 个站点 · 按加入时间从旧到新</em></h4>
   <a class="fl-card" href="https://github.com/dujeongil-galaxy/git-github-tutorial" target="_blank" rel="noopener"><b>Git 与 GitHub 中文教程</b><span>—— 从底层讲透 Git 与 GitHub（四语）</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener"><b>隧道 · 九十秒</b><span>—— 隧道大巴起火逃生决策模拟，90 秒硬死线，四语</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/" target="_blank" rel="noopener"><b>戒网瘾学校之后</b><span>—— 2016 肇东弑母案记录与时间线</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/" target="_blank" rel="noopener"><b>家庭教育 · Switch 退货话题讨论</b><span>—— 攒钱买主机被退的亲子与游戏观讨论</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener"><b>隧道火灾怎么逃生</b><span>—— 隧道起火自救指南：三秒决策 + 一分钟清单</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/" target="_blank" rel="noopener"><b>师生冲突对比</b><span>—— 两类师生冲突事件的事实对比、责任定性与站长观点</span></a>
   <a class="fl-card" href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener"><b>投资理财五个公式笔记</b></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/visa-mastercard-balance-ledger/" target="_blank" rel="noopener"><b>Visa / Mastercard 多币种余额账本</b><span>—— 手动余额与记账，支持 CNY，不绑卡不联网</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/android-daily-checkin-reminder" target="_blank" rel="noopener"><b>Android 每日打卡提醒</b><span>—— 应用打卡清单、今日待办、一键跳转与本地提醒</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/computer-network-beginner-guide/" target="_blank" rel="noopener"><b>计算机网络入门教程</b><span>—— 从 localhost:3000 讲透 IP、端口、DNS、TCP/HTTP 与 HTTPS</span></a>
+
+  <h4 class="fl-cat" id="fl-cat-safety">安全 · 维权 · 应急 <em>5 个站点 · 按加入时间从旧到新</em></h4>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/12321-complaint-guide/" target="_blank" rel="noopener"><b>12321 投诉骚扰电话指南</b><span>—— 骚扰电话举报全流程与填表要点</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener"><b>隧道火灾怎么逃生</b><span>—— 隧道起火自救指南：三秒决策 + 一分钟清单</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener"><b>隧道 · 九十秒</b><span>—— 隧道大巴起火逃生决策模拟，90 秒硬死线，四语</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/" target="_blank" rel="noopener"><b>车主年检维权指南</b><span>—— 暴力年检现场处置、证据固定与投诉渠道</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/" target="_blank" rel="noopener"><b>手机被盗应急指南</b><span>—— 手机丢失后的挂失、冻结与止损全流程</span></a>
+
+  <h4 class="fl-cat" id="fl-cat-society">社会事件 · 公共议题 <em>5 个站点 · 按加入时间从旧到新</em></h4>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/" target="_blank" rel="noopener"><b>戒网瘾学校之后</b><span>—— 2016 肇东弑母案记录与时间线</span></a>
   <a class="fl-card" href="https://dujeongil-galaxy.github.io/jp-attacks/" target="_blank" rel="noopener"><b>两起恶性事件记录</b><span>—— 东京推人、深圳刺童两起事件的公开记录</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener"><b>螃蟹有痛觉吗？</b><span>—— 甲壳类疼痛观察笔记</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/why-i-like-korea/" target="_blank" rel="noopener"><b>哈韩的一个理由</b><span>—— 关于猫、善意与清醒的喜欢</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/" target="_blank" rel="noopener"><b>南京 2·23 高层火灾复盘</b><span>—— 34 层高楼电动车火灾、烟囱效应与责任链</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/" target="_blank" rel="noopener"><b>师生冲突对比</b><span>—— 两类师生冲突事件的事实对比、责任定性与站长观点</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/" target="_blank" rel="noopener"><b>家庭教育 · Switch 退货话题讨论</b><span>—— 攒钱买主机被退的亲子与游戏观讨论</span></a>
+
+  <h4 class="fl-cat" id="fl-cat-data">数据 · 观察 · 随笔 <em>6 个站点 · 按加入时间从旧到新</em></h4>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener"><b>双休购 ShuangxiuGo</b><span>—— 各行业双休公司名录与品牌评级</span></a>
   <a class="fl-card" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener"><b>成都地铁 16 年</b><span>—— 从 1 条线到 758 公里的线网生长可视化</span></a>
   <a class="fl-card" href="https://dujeongil-galaxy.github.io/etc-fee-comparison/" target="_blank" rel="noopener"><b>车载 ETC 与 NOA 收费对比</b><span>—— 各车企 ETC 与智驾订阅收费对比</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener"><b>站点首页</b><span>—— 同一账号下所有项目的入口</span></a>
   <a class="fl-card" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/" target="_blank" rel="noopener"><b>婚恋数据溯源核查</b><span>—— 婚恋数据核查与防骗指南</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/" target="_blank" rel="noopener"><b>南京 2·23 高层火灾复盘</b><span>—— 34 层高楼电动车火灾、烟囱效应与责任链</span></a>
-  <a class="fl-card" href="https://github.com/dujeongil-galaxy/baoli-nianjian-weiquan" target="_blank" rel="noopener"><b>车主年检维权指南</b><span>—— 暴力年检现场处置、证据固定与投诉渠道</span></a>
-  <a class="fl-card" href="https://github.com/dujeongil-galaxy/visa-mastercard-balance-ledger" target="_blank" rel="noopener"><b>Visa / Mastercard 多币种余额账本</b><span>—— 手动余额与记账，支持 CNY，不绑卡不联网</span></a>
-  <a class="fl-card" href="https://github.com/dujeongil-galaxy/android-daily-checkin-reminder" target="_blank" rel="noopener"><b>Android 每日打卡提醒</b><span>—— 应用打卡清单、今日待办、一键跳转与本地提醒</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/" target="_blank" rel="noopener"><b>手机被盗应急指南</b><span>—— 手机丢失后的挂失、冻结与止损全流程</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener"><b>螃蟹有痛觉吗？</b><span>—— 甲壳类疼痛观察笔记</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/why-i-like-korea/" target="_blank" rel="noopener"><b>哈韩的一个理由</b><span>—— 关于猫、善意与清醒的喜欢</span></a>
+  </div>
   </div>
 </section>
 <!-- FLN-CARDS:END -->
