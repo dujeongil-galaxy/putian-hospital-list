@@ -6,6 +6,8 @@
 
 # Putian-Style Hospital Lookup
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 A publicly compiled list of Putian-style hospitals, searchable by province, city, and name. For reference before seeking medical care, to avoid overtreatment.
 
 ## Online Use
