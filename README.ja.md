@@ -54,3 +54,15 @@ https://74.82.196.10:8000/register?aff=v17mHNYv
 ## 変更履歴
 
 - 2026-12-04：トップページのリンク集「韓国が好きな理由」が指すリポジトリが `a-reason-for-korea` から `why-i-like-korea` に改名された。旧 Pages パスは 404 のため、リンクも新しいドメインに同期して変更。`index.html` の href 1箇所のみを変更。
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目
